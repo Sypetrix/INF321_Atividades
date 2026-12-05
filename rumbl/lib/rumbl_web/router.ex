@@ -20,6 +20,9 @@ defmodule RumblWeb.Router do
     get "/videos", VideoController, :index
     get "/videos/:id", VideoController, :show
     get "/", PageController, :home
+
+    # Sem only: [...], gera as 8 rotas das 7 ações (update aceita PATCH e PUT)
+    resources "/users", UserController
   end
 
   # Other scopes may use custom stacks.

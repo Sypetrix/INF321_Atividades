@@ -1,0 +1,22 @@
+<Layouts.app flash={@flash}>
+  <h1 class="text-2xl font-bold">Edit User</h1>
+  <%= if @changeset.action do %>
+    <div class="alert alert-error">
+      <p>Oops, something went wrong! Please check errors.</p>
+    </div>
+  <% end %>
+
+  <%!-- O usuário já veio do banco, então o <.form> envia como PUT (vai para update/2) --%>
+  <.form :let={f} for={@changeset} action={~p"/users/#{@user}"}>
+    <div>
+      <.input field={f[:name]} type="text" placeholder="Name" />
+    </div>
+    <div>
+      <.input field={f[:username]} type="text" placeholder="Username" />
+    </div>
+    <div>
+      <.button>Update User</.button>
+    </div>
+  </.form>
+  <.link href={~p"/users"} class="link">Back</.link>
+</Layouts.app>
